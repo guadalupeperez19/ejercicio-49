@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 49 - Tarjetas con Me Gusta</title>
+    <style>
+        body { font-family: sans-serif; padding: 24px; }
+        .publicacion { border: 1px solid #ccc; padding: 16px; margin-bottom: 14px; border-radius: 8px; }
+        button { padding: 6px 12px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Publicaciones</h1>
+    <div id="contenedor-publicaciones"></div>
+
+    <script>
+        const publicaciones = [
+            { titulo: "Primera publicación", texto: "Cada tarjeta mantiene su propio contador de likes independiente." },
+            { titulo: "Segunda publicación", texto: "Darle me gusta aquí no afecta el contador de la otra tarjeta." }
+        ];
+
+        const contenedor = document.getElementById("contenedor-publicaciones");
+
+        publicaciones.forEach((pub) => {
+            let likes = 0;
+            const article = document.createElement("article");
+            article.className = "publicacion";
+
+            const h3 = document.createElement("h3");
+            h3.textContent = pub.titulo;
+
+            const p = document.createElement("p");
+            p.textContent = pub.texto;
+
+            const boton = document.createElement("button");
+            boton.textContent = "Me gusta";
+
+            const spanLikes = document.createElement("span");
+            spanLikes.style.marginLeft = "10px";
+            spanLikes.textContent = `Likes: ${likes}`;
+
+            boton.addEventListener("click", () => {
+                likes++;
+                spanLikes.textContent = `Likes: ${likes}`;
+            });
+
+            article.append(h3, p, boton, spanLikes);
+            contenedor.appendChild(article);
+        });
+    </script>
+</body>
+</html>
